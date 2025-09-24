@@ -3,7 +3,6 @@
 
 from odoo import api, models
 from odoo.exceptions import AccessError
-from odoo.tools.translate import _
 
 
 class IrModelAccess(models.Model):
@@ -72,7 +71,10 @@ class IrModelAccess(models.Model):
             if not raise_exception:
                 return False
             raise AccessError(
-                _("You are only allowed to read this record. (%(model)s - %(mode)s)")
-                % {"model": model, "mode": mode}
+                self.env._(
+                    "You are only allowed to read this record. (%(model)s - %(mode)s)"
+                ),
+                model=model,
+                mode=mode,
             )
         return res
