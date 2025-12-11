@@ -122,6 +122,7 @@ class FetchmailServer(models.Model):
             if server.server_type == "imap":
                 try:
                     imap_server = server.connect()
+                    imap_server.select()
                     if server.cleanup_days > 0:
                         self._cleanup_fetchmail_server(server, imap_server)
                     if server.purge_days > 0:
